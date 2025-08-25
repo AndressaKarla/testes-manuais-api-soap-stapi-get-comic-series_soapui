@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  stapi:
+    image: cezarykluczynski/stapi:2022-12
+    container_name: stapi-soap
+    ports:
+      - "8686:8686"
+    environment:
+      - SPRING_PROFILES_ACTIVE=without-etl
+    restart: unless-stopped

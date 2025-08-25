@@ -1,0 +1,1665 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project id="777181a7-6ca8-4385-97c7-82a371fe9d19" activeEnvironment="Default" name="stapi-get-comic-series-localhost_soapui" resourceRoot="" soapui-version="5.7.2" abortOnError="false" runType="SEQUENTIAL" xmlns:con="http://eviware.com/soapui/config"><con:settings/><con:interface xsi:type="con:WsdlInterface" id="87f96bfb-9d5b-4abe-9a44-e959a43cacc1" wsaVersion="NONE" name="ComicSeriesSoapEndpointServiceSoapBinding" type="wsdl" bindingName="{http://endpoint.comic_series.server.stapi.cezarykluczynski.com/}ComicSeriesSoapEndpointServiceSoapBinding" soapVersion="1_1" anonymous="optional" definition="http://localhost:8686/api/v1/soap/comicSeries?wsdl" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings/><con:definitionCache type="TEXT" rootPart="http://localhost:8686/api/v1/soap/comicSeries?wsdl"><con:part><con:url>http://localhost:8686/api/v1/soap/comicSeries?wsdl</con:url><con:content><![CDATA[<wsdl:definitions name="ComicSeriesSoapEndpointService" targetNamespace="http://endpoint.comic_series.server.stapi.cezarykluczynski.com/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://endpoint.comic_series.server.stapi.cezarykluczynski.com/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:ns2="http://schemas.xmlsoap.org/soap/http" xmlns:ns1="http://stapi.co/api/v1/soap/comicSeries">
+  <wsdl:import location="http://localhost:8686/api/v1/soap/comicSeries?wsdl=ComicSeriesPortType.wsdl" namespace="http://stapi.co/api/v1/soap/comicSeries"></wsdl:import>
+  <wsdl:binding name="ComicSeriesSoapEndpointServiceSoapBinding" type="ns1:ComicSeriesPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getComicSeriesBase">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="getComicSeriesBase">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="getComicSeriesBaseResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getComicSeriesFull">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="getComicSeriesFull">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="getComicSeriesFullResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ComicSeriesSoapEndpointService">
+    <wsdl:port binding="tns:ComicSeriesSoapEndpointServiceSoapBinding" name="ComicSeriesSoapEndpointPort">
+      <soap:address location="http://localhost:8686/api/v1/soap/comicSeries"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>]]></con:content><con:type>http://schemas.xmlsoap.org/wsdl/</con:type></con:part><con:part><con:url>http://localhost:8686/api/v1/soap/comicSeries?wsdl=ComicSeriesPortType.wsdl</con:url><con:content><![CDATA[<wsdl:definitions name="ComicSeriesPortType" targetNamespace="http://stapi.co/api/v1/soap/comicSeries" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:ns1="http://stapi.co/api/v1/soap/comicSeries">
+  <wsdl:types>
+    <xs:schema targetNamespace="http://stapi.co/api/v1/soap/title" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://stapi.co/api/v1/soap/title" xmlns:ns2="http://stapi.co/api/v1/soap/character" xmlns:ns1="http://stapi.co/api/v1/soap/common">
+      <xs:import namespace="http://stapi.co/api/v1/soap/common"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/character"/>
+      <xs:element name="TitleBaseRequest">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:Request">
+              <xs:sequence>
+                <xs:element form="qualified" minOccurs="0" name="name" type="xs:string"/>
+                <xs:element form="qualified" minOccurs="0" name="militaryRank" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="fleetRank" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="religiousTitle" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="position" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="mirror" type="xs:boolean"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="TitleBaseResponse">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:Response">
+              <xs:sequence>
+                <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="titles" type="tns:TitleBase"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="TitleFullRequest">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:ApiRequest">
+              <xs:sequence>
+                <xs:element form="qualified" name="uid" type="xs:string"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="TitleFullResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element form="qualified" name="title" type="tns:TitleFull"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:complexType name="TitleBase">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="name" type="xs:string"/>
+          <xs:element form="qualified" name="militaryRank" type="xs:boolean"/>
+          <xs:element form="qualified" name="fleetRank" type="xs:boolean"/>
+          <xs:element form="qualified" name="religiousTitle" type="xs:boolean"/>
+          <xs:element form="qualified" name="position" type="xs:boolean"/>
+          <xs:element form="qualified" name="mirror" type="xs:boolean"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="TitleFull">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="name" type="xs:string"/>
+          <xs:element form="qualified" name="militaryRank" type="xs:boolean"/>
+          <xs:element form="qualified" name="fleetRank" type="xs:boolean"/>
+          <xs:element form="qualified" name="religiousTitle" type="xs:boolean"/>
+          <xs:element form="qualified" name="position" type="xs:boolean"/>
+          <xs:element form="qualified" name="mirror" type="xs:boolean"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="characters" nillable="true" type="ns2:CharacterBase"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="TitleHeader">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="name" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+    </xs:schema>
+    <xs:schema targetNamespace="http://stapi.co/api/v1/soap/staff" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://stapi.co/api/v1/soap/staff" xmlns:ns5="http://stapi.co/api/v1/soap/movie" xmlns:ns4="http://stapi.co/api/v1/soap/episode" xmlns:ns3="http://stapi.co/api/v1/soap/season" xmlns:ns2="http://stapi.co/api/v1/soap/series" xmlns:ns1="http://stapi.co/api/v1/soap/common">
+      <xs:import namespace="http://stapi.co/api/v1/soap/common"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/series"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/season"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/episode"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/movie"/>
+      <xs:element name="StaffBaseRequest">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:Request">
+              <xs:sequence>
+                <xs:element form="qualified" minOccurs="0" name="name" type="xs:string"/>
+                <xs:element form="qualified" minOccurs="0" name="birthName" type="xs:string"/>
+                <xs:element form="qualified" minOccurs="0" name="gender" type="xs:string"/>
+                <xs:element form="qualified" minOccurs="0" name="dateOfBirth" type="ns1:DateRange"/>
+                <xs:element form="qualified" minOccurs="0" name="placeOfBirth" type="xs:string"/>
+                <xs:element form="qualified" minOccurs="0" name="dateOfDeath" type="ns1:DateRange"/>
+                <xs:element form="qualified" minOccurs="0" name="placeOfDeath" type="xs:string"/>
+                <xs:element form="qualified" minOccurs="0" name="artDepartment" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="artDirector" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="productionDesigner" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="cameraAndElectricalDepartment" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="cinematographer" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="castingDepartment" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="costumeDepartment" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="costumeDesigner" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="director" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="assistantOrSecondUnitDirector" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="exhibitAndAttractionStaff" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="filmEditor" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="linguist" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="locationStaff" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="makeupStaff" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="musicDepartment" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="composer" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="personalAssistant" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="producer" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="productionAssociate" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="productionStaff" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="publicationStaff" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="scienceConsultant" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="soundDepartment" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="specialAndVisualEffectsStaff" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="author" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="audioAuthor" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="calendarArtist" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="comicArtist" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="comicAuthor" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="comicColorArtist" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="comicInteriorArtist" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="comicInkArtist" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="comicPencilArtist" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="comicLetterArtist" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="comicStripArtist" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="gameArtist" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="gameAuthor" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="novelArtist" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="novelAuthor" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="referenceArtist" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="referenceAuthor" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="publicationArtist" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="publicationDesigner" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="publicationEditor" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="publicityArtist" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="cbsDigitalStaff" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="ilmProductionStaff" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="specialFeaturesStaff" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="storyEditor" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="studioExecutive" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="stuntDepartment" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="transportationDepartment" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="videoGameProductionStaff" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="writer" type="xs:boolean"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="StaffBaseResponse">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:Response">
+              <xs:sequence>
+                <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="staff" type="tns:StaffBase"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="StaffFullRequest">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:ApiRequest">
+              <xs:sequence>
+                <xs:element form="qualified" name="uid" type="xs:string"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="StaffFullResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element form="qualified" name="staff" type="tns:StaffFull"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:complexType name="StaffHeader">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="name" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="StaffBase">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="name" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="birthName" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="gender" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="dateOfBirth" type="xs:date"/>
+          <xs:element form="qualified" minOccurs="0" name="placeOfBirth" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="dateOfDeath" type="xs:date"/>
+          <xs:element form="qualified" minOccurs="0" name="placeOfDeath" type="xs:string"/>
+          <xs:element form="qualified" name="artDepartment" type="xs:boolean"/>
+          <xs:element form="qualified" name="artDirector" type="xs:boolean"/>
+          <xs:element form="qualified" name="productionDesigner" type="xs:boolean"/>
+          <xs:element form="qualified" name="cameraAndElectricalDepartment" type="xs:boolean"/>
+          <xs:element form="qualified" name="cinematographer" type="xs:boolean"/>
+          <xs:element form="qualified" name="castingDepartment" type="xs:boolean"/>
+          <xs:element form="qualified" name="costumeDepartment" type="xs:boolean"/>
+          <xs:element form="qualified" name="costumeDesigner" type="xs:boolean"/>
+          <xs:element form="qualified" name="director" type="xs:boolean"/>
+          <xs:element form="qualified" name="assistantOrSecondUnitDirector" type="xs:boolean"/>
+          <xs:element form="qualified" name="exhibitAndAttractionStaff" type="xs:boolean"/>
+          <xs:element form="qualified" name="filmEditor" type="xs:boolean"/>
+          <xs:element form="qualified" name="linguist" type="xs:boolean"/>
+          <xs:element form="qualified" name="locationStaff" type="xs:boolean"/>
+          <xs:element form="qualified" name="makeupStaff" type="xs:boolean"/>
+          <xs:element form="qualified" name="musicDepartment" type="xs:boolean"/>
+          <xs:element form="qualified" name="composer" type="xs:boolean"/>
+          <xs:element form="qualified" name="personalAssistant" type="xs:boolean"/>
+          <xs:element form="qualified" name="producer" type="xs:boolean"/>
+          <xs:element form="qualified" name="productionAssociate" type="xs:boolean"/>
+          <xs:element form="qualified" name="productionStaff" type="xs:boolean"/>
+          <xs:element form="qualified" name="publicationStaff" type="xs:boolean"/>
+          <xs:element form="qualified" name="scienceConsultant" type="xs:boolean"/>
+          <xs:element form="qualified" name="soundDepartment" type="xs:boolean"/>
+          <xs:element form="qualified" name="specialAndVisualEffectsStaff" type="xs:boolean"/>
+          <xs:element form="qualified" name="author" type="xs:boolean"/>
+          <xs:element form="qualified" name="audioAuthor" type="xs:boolean"/>
+          <xs:element form="qualified" name="calendarArtist" type="xs:boolean"/>
+          <xs:element form="qualified" name="comicArtist" type="xs:boolean"/>
+          <xs:element form="qualified" name="comicAuthor" type="xs:boolean"/>
+          <xs:element form="qualified" name="comicColorArtist" type="xs:boolean"/>
+          <xs:element form="qualified" name="comicInteriorArtist" type="xs:boolean"/>
+          <xs:element form="qualified" name="comicInkArtist" type="xs:boolean"/>
+          <xs:element form="qualified" name="comicPencilArtist" type="xs:boolean"/>
+          <xs:element form="qualified" name="comicLetterArtist" type="xs:boolean"/>
+          <xs:element form="qualified" name="comicStripArtist" type="xs:boolean"/>
+          <xs:element form="qualified" name="gameArtist" type="xs:boolean"/>
+          <xs:element form="qualified" name="gameAuthor" type="xs:boolean"/>
+          <xs:element form="qualified" name="novelArtist" type="xs:boolean"/>
+          <xs:element form="qualified" name="novelAuthor" type="xs:boolean"/>
+          <xs:element form="qualified" name="referenceArtist" type="xs:boolean"/>
+          <xs:element form="qualified" name="referenceAuthor" type="xs:boolean"/>
+          <xs:element form="qualified" name="publicationArtist" type="xs:boolean"/>
+          <xs:element form="qualified" name="publicationDesigner" type="xs:boolean"/>
+          <xs:element form="qualified" name="publicationEditor" type="xs:boolean"/>
+          <xs:element form="qualified" name="publicityArtist" type="xs:boolean"/>
+          <xs:element form="qualified" name="cbsDigitalStaff" type="xs:boolean"/>
+          <xs:element form="qualified" name="ilmProductionStaff" type="xs:boolean"/>
+          <xs:element form="qualified" name="specialFeaturesStaff" type="xs:boolean"/>
+          <xs:element form="qualified" name="storyEditor" type="xs:boolean"/>
+          <xs:element form="qualified" name="studioExecutive" type="xs:boolean"/>
+          <xs:element form="qualified" name="stuntDepartment" type="xs:boolean"/>
+          <xs:element form="qualified" name="transportationDepartment" type="xs:boolean"/>
+          <xs:element form="qualified" name="videoGameProductionStaff" type="xs:boolean"/>
+          <xs:element form="qualified" name="writer" type="xs:boolean"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="StaffFull">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="name" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="birthName" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="gender" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="dateOfBirth" type="xs:date"/>
+          <xs:element form="qualified" minOccurs="0" name="placeOfBirth" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="dateOfDeath" type="xs:date"/>
+          <xs:element form="qualified" minOccurs="0" name="placeOfDeath" type="xs:string"/>
+          <xs:element form="qualified" name="artDepartment" type="xs:boolean"/>
+          <xs:element form="qualified" name="artDirector" type="xs:boolean"/>
+          <xs:element form="qualified" name="productionDesigner" type="xs:boolean"/>
+          <xs:element form="qualified" name="cameraAndElectricalDepartment" type="xs:boolean"/>
+          <xs:element form="qualified" name="cinematographer" type="xs:boolean"/>
+          <xs:element form="qualified" name="castingDepartment" type="xs:boolean"/>
+          <xs:element form="qualified" name="costumeDepartment" type="xs:boolean"/>
+          <xs:element form="qualified" name="costumeDesigner" type="xs:boolean"/>
+          <xs:element form="qualified" name="director" type="xs:boolean"/>
+          <xs:element form="qualified" name="assistantOrSecondUnitDirector" type="xs:boolean"/>
+          <xs:element form="qualified" name="exhibitAndAttractionStaff" type="xs:boolean"/>
+          <xs:element form="qualified" name="filmEditor" type="xs:boolean"/>
+          <xs:element form="qualified" name="linguist" type="xs:boolean"/>
+          <xs:element form="qualified" name="locationStaff" type="xs:boolean"/>
+          <xs:element form="qualified" name="makeupStaff" type="xs:boolean"/>
+          <xs:element form="qualified" name="musicDepartment" type="xs:boolean"/>
+          <xs:element form="qualified" name="composer" type="xs:boolean"/>
+          <xs:element form="qualified" name="personalAssistant" type="xs:boolean"/>
+          <xs:element form="qualified" name="producer" type="xs:boolean"/>
+          <xs:element form="qualified" name="productionAssociate" type="xs:boolean"/>
+          <xs:element form="qualified" name="productionStaff" type="xs:boolean"/>
+          <xs:element form="qualified" name="publicationStaff" type="xs:boolean"/>
+          <xs:element form="qualified" name="scienceConsultant" type="xs:boolean"/>
+          <xs:element form="qualified" name="soundDepartment" type="xs:boolean"/>
+          <xs:element form="qualified" name="specialAndVisualEffectsStaff" type="xs:boolean"/>
+          <xs:element form="qualified" name="author" type="xs:boolean"/>
+          <xs:element form="qualified" name="audioAuthor" type="xs:boolean"/>
+          <xs:element form="qualified" name="calendarArtist" type="xs:boolean"/>
+          <xs:element form="qualified" name="comicArtist" type="xs:boolean"/>
+          <xs:element form="qualified" name="comicAuthor" type="xs:boolean"/>
+          <xs:element form="qualified" name="comicColorArtist" type="xs:boolean"/>
+          <xs:element form="qualified" name="comicInteriorArtist" type="xs:boolean"/>
+          <xs:element form="qualified" name="comicInkArtist" type="xs:boolean"/>
+          <xs:element form="qualified" name="comicPencilArtist" type="xs:boolean"/>
+          <xs:element form="qualified" name="comicLetterArtist" type="xs:boolean"/>
+          <xs:element form="qualified" name="comicStripArtist" type="xs:boolean"/>
+          <xs:element form="qualified" name="gameArtist" type="xs:boolean"/>
+          <xs:element form="qualified" name="gameAuthor" type="xs:boolean"/>
+          <xs:element form="qualified" name="novelArtist" type="xs:boolean"/>
+          <xs:element form="qualified" name="novelAuthor" type="xs:boolean"/>
+          <xs:element form="qualified" name="referenceArtist" type="xs:boolean"/>
+          <xs:element form="qualified" name="referenceAuthor" type="xs:boolean"/>
+          <xs:element form="qualified" name="publicationArtist" type="xs:boolean"/>
+          <xs:element form="qualified" name="publicationDesigner" type="xs:boolean"/>
+          <xs:element form="qualified" name="publicationEditor" type="xs:boolean"/>
+          <xs:element form="qualified" name="publicityArtist" type="xs:boolean"/>
+          <xs:element form="qualified" name="cbsDigitalStaff" type="xs:boolean"/>
+          <xs:element form="qualified" name="ilmProductionStaff" type="xs:boolean"/>
+          <xs:element form="qualified" name="specialFeaturesStaff" type="xs:boolean"/>
+          <xs:element form="qualified" name="storyEditor" type="xs:boolean"/>
+          <xs:element form="qualified" name="studioExecutive" type="xs:boolean"/>
+          <xs:element form="qualified" name="stuntDepartment" type="xs:boolean"/>
+          <xs:element form="qualified" name="transportationDepartment" type="xs:boolean"/>
+          <xs:element form="qualified" name="videoGameProductionStaff" type="xs:boolean"/>
+          <xs:element form="qualified" name="writer" type="xs:boolean"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="writtenEpisodes" nillable="true" type="ns4:EpisodeBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="teleplayAuthoredEpisodes" nillable="true" type="ns4:EpisodeBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="storyAuthoredEpisodes" nillable="true" type="ns4:EpisodeBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="directedEpisodes" nillable="true" type="ns4:EpisodeBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="episodes" nillable="true" type="ns4:EpisodeBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="writtenMovies" nillable="true" type="ns5:MovieBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="screenplayAuthoredMovies" nillable="true" type="ns5:MovieBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="storyAuthoredMovies" nillable="true" type="ns5:MovieBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="directedMovies" nillable="true" type="ns5:MovieBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="producedMovies" nillable="true" type="ns5:MovieBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="movies" nillable="true" type="ns5:MovieBase"/>
+        </xs:sequence>
+      </xs:complexType>
+    </xs:schema>
+    <xs:schema targetNamespace="http://stapi.co/api/v1/soap/series" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://stapi.co/api/v1/soap/series" xmlns:ns4="http://stapi.co/api/v1/soap/episode" xmlns:ns3="http://stapi.co/api/v1/soap/season" xmlns:ns2="http://stapi.co/api/v1/soap/company" xmlns:ns1="http://stapi.co/api/v1/soap/common">
+      <xs:import namespace="http://stapi.co/api/v1/soap/common"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/company"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/season"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/episode"/>
+      <xs:element name="SeriesBaseRequest">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:Request">
+              <xs:sequence>
+                <xs:element form="qualified" minOccurs="0" name="title" type="xs:string"/>
+                <xs:element form="qualified" minOccurs="0" name="abbreviation" type="xs:string"/>
+                <xs:element form="qualified" minOccurs="0" name="productionStartYear" type="ns1:IntegerRange"/>
+                <xs:element form="qualified" minOccurs="0" name="productionEndYear" type="ns1:IntegerRange"/>
+                <xs:element form="qualified" minOccurs="0" name="originalRunStartDate" type="ns1:DateRange"/>
+                <xs:element form="qualified" minOccurs="0" name="originalRunEndDate" type="ns1:DateRange"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="SeriesBaseResponse">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:Response">
+              <xs:sequence>
+                <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="series" type="tns:SeriesBase"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="SeriesFullRequest">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:ApiRequest">
+              <xs:sequence>
+                <xs:element form="qualified" name="uid" type="xs:string"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="SeriesFullResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element form="qualified" name="series" type="tns:SeriesFull"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:complexType name="SeriesHeader">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="title" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="SeriesBase">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="title" type="xs:string"/>
+          <xs:element form="qualified" name="abbreviation" type="xs:string"/>
+          <xs:element form="qualified" name="productionStartYear" type="xs:int"/>
+          <xs:element form="qualified" name="productionEndYear" type="xs:int"/>
+          <xs:element form="qualified" name="originalRunStartDate" type="xs:date"/>
+          <xs:element form="qualified" name="originalRunEndDate" type="xs:date"/>
+          <xs:element form="qualified" name="seasonsCount" type="xs:int"/>
+          <xs:element form="qualified" name="episodesCount" type="xs:int"/>
+          <xs:element form="qualified" name="featureLengthEpisodesCount" type="xs:int"/>
+          <xs:element form="qualified" name="productionCompany" type="ns2:CompanyHeader"/>
+          <xs:element form="qualified" name="originalBroadcaster" type="ns2:CompanyHeader"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="SeriesFull">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="title" type="xs:string"/>
+          <xs:element form="qualified" name="abbreviation" type="xs:string"/>
+          <xs:element form="qualified" name="productionStartYear" type="xs:int"/>
+          <xs:element form="qualified" name="productionEndYear" type="xs:int"/>
+          <xs:element form="qualified" name="originalRunStartDate" type="xs:date"/>
+          <xs:element form="qualified" name="originalRunEndDate" type="xs:date"/>
+          <xs:element form="qualified" name="seasonsCount" type="xs:int"/>
+          <xs:element form="qualified" name="episodesCount" type="xs:int"/>
+          <xs:element form="qualified" name="featureLengthEpisodesCount" type="xs:int"/>
+          <xs:element form="qualified" name="productionCompany" type="ns2:CompanyBase"/>
+          <xs:element form="qualified" name="originalBroadcaster" type="ns2:CompanyBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="episodes" nillable="true" type="ns4:EpisodeBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="seasons" nillable="true" type="ns3:SeasonBase"/>
+        </xs:sequence>
+      </xs:complexType>
+    </xs:schema>
+    <xs:schema targetNamespace="http://stapi.co/api/v1/soap/season" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://stapi.co/api/v1/soap/season" xmlns:ns4="http://stapi.co/api/v1/soap/episode" xmlns:ns3="http://stapi.co/api/v1/soap/company" xmlns:ns2="http://stapi.co/api/v1/soap/series" xmlns:ns1="http://stapi.co/api/v1/soap/common">
+      <xs:import namespace="http://stapi.co/api/v1/soap/common"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/series"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/company"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/episode"/>
+      <xs:element name="SeasonBaseRequest">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:Request">
+              <xs:sequence>
+                <xs:element form="qualified" minOccurs="0" name="title" type="xs:string"/>
+                <xs:element form="qualified" minOccurs="0" name="seasonNumber" type="ns1:IntegerRange"/>
+                <xs:element form="qualified" minOccurs="0" name="numberOfEpisodes" type="ns1:IntegerRange"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="SeasonBaseResponse">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:Response">
+              <xs:sequence>
+                <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="seasons" type="tns:SeasonBase"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="SeasonFullRequest">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:ApiRequest">
+              <xs:sequence>
+                <xs:element form="qualified" name="uid" type="xs:string"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="SeasonFullResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element form="qualified" name="season" type="tns:SeasonFull"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:complexType name="SeasonHeader">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="title" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="SeasonBase">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="title" type="xs:string"/>
+          <xs:element form="qualified" name="series" type="ns2:SeriesHeader"/>
+          <xs:element form="qualified" name="seasonNumber" type="xs:int"/>
+          <xs:element form="qualified" name="numberOfEpisodes" type="xs:int"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="SeasonFull">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="title" type="xs:string"/>
+          <xs:element form="qualified" name="series" type="ns2:SeriesBase"/>
+          <xs:element form="qualified" name="seasonNumber" type="xs:int"/>
+          <xs:element form="qualified" name="numberOfEpisodes" type="xs:int"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="episodes" nillable="true" type="ns4:EpisodeBase"/>
+        </xs:sequence>
+      </xs:complexType>
+    </xs:schema>
+    <xs:schema targetNamespace="http://stapi.co/api/v1/soap/performer" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://stapi.co/api/v1/soap/performer" xmlns:ns7="http://stapi.co/api/v1/soap/staff" xmlns:ns6="http://stapi.co/api/v1/soap/season" xmlns:ns5="http://stapi.co/api/v1/soap/series" xmlns:ns4="http://stapi.co/api/v1/soap/character" xmlns:ns3="http://stapi.co/api/v1/soap/movie" xmlns:ns2="http://stapi.co/api/v1/soap/episode" xmlns:ns1="http://stapi.co/api/v1/soap/common">
+      <xs:import namespace="http://stapi.co/api/v1/soap/common"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/episode"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/movie"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/character"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/series"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/season"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/staff"/>
+      <xs:element name="PerformerBaseRequest">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:Request">
+              <xs:sequence>
+                <xs:element form="qualified" minOccurs="0" name="name" type="xs:string"/>
+                <xs:element form="qualified" minOccurs="0" name="birthName" type="xs:string"/>
+                <xs:element form="qualified" minOccurs="0" name="gender" type="xs:string"/>
+                <xs:element form="qualified" minOccurs="0" name="dateOfBirth" type="ns1:DateRange"/>
+                <xs:element form="qualified" minOccurs="0" name="placeOfBirth" type="xs:string"/>
+                <xs:element form="qualified" minOccurs="0" name="dateOfDeath" type="ns1:DateRange"/>
+                <xs:element form="qualified" minOccurs="0" name="placeOfDeath" type="xs:string"/>
+                <xs:element form="qualified" minOccurs="0" name="animalPerformer" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="disPerformer" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="ds9Performer" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="entPerformer" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="filmPerformer" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="standInPerformer" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="stuntPerformer" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="tasPerformer" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="tngPerformer" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="tosPerformer" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="videoGamePerformer" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="voicePerformer" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="voyPerformer" type="xs:boolean"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PerformerBaseResponse">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:Response">
+              <xs:sequence>
+                <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="performers" type="tns:PerformerBase"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PerformerFullRequest">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:ApiRequest">
+              <xs:sequence>
+                <xs:element form="qualified" name="uid" type="xs:string"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PerformerFullResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element form="qualified" name="performer" type="tns:PerformerFull"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:complexType name="PerformerBase">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="name" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="birthName" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="gender" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="dateOfBirth" type="xs:date"/>
+          <xs:element form="qualified" minOccurs="0" name="placeOfBirth" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="dateOfDeath" type="xs:date"/>
+          <xs:element form="qualified" minOccurs="0" name="placeOfDeath" type="xs:string"/>
+          <xs:element form="qualified" name="animalPerformer" type="xs:boolean"/>
+          <xs:element form="qualified" name="disPerformer" type="xs:boolean"/>
+          <xs:element form="qualified" name="ds9Performer" type="xs:boolean"/>
+          <xs:element form="qualified" name="entPerformer" type="xs:boolean"/>
+          <xs:element form="qualified" name="filmPerformer" type="xs:boolean"/>
+          <xs:element form="qualified" name="standInPerformer" type="xs:boolean"/>
+          <xs:element form="qualified" name="stuntPerformer" type="xs:boolean"/>
+          <xs:element form="qualified" name="tasPerformer" type="xs:boolean"/>
+          <xs:element form="qualified" name="tngPerformer" type="xs:boolean"/>
+          <xs:element form="qualified" name="tosPerformer" type="xs:boolean"/>
+          <xs:element form="qualified" name="videoGamePerformer" type="xs:boolean"/>
+          <xs:element form="qualified" name="voicePerformer" type="xs:boolean"/>
+          <xs:element form="qualified" name="voyPerformer" type="xs:boolean"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="PerformerFull">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="name" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="birthName" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="gender" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="dateOfBirth" type="xs:date"/>
+          <xs:element form="qualified" minOccurs="0" name="placeOfBirth" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="dateOfDeath" type="xs:date"/>
+          <xs:element form="qualified" minOccurs="0" name="placeOfDeath" type="xs:string"/>
+          <xs:element form="qualified" name="animalPerformer" type="xs:boolean"/>
+          <xs:element form="qualified" name="disPerformer" type="xs:boolean"/>
+          <xs:element form="qualified" name="ds9Performer" type="xs:boolean"/>
+          <xs:element form="qualified" name="entPerformer" type="xs:boolean"/>
+          <xs:element form="qualified" name="filmPerformer" type="xs:boolean"/>
+          <xs:element form="qualified" name="standInPerformer" type="xs:boolean"/>
+          <xs:element form="qualified" name="stuntPerformer" type="xs:boolean"/>
+          <xs:element form="qualified" name="tasPerformer" type="xs:boolean"/>
+          <xs:element form="qualified" name="tngPerformer" type="xs:boolean"/>
+          <xs:element form="qualified" name="tosPerformer" type="xs:boolean"/>
+          <xs:element form="qualified" name="videoGamePerformer" type="xs:boolean"/>
+          <xs:element form="qualified" name="voicePerformer" type="xs:boolean"/>
+          <xs:element form="qualified" name="voyPerformer" type="xs:boolean"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="episodesPerformances" nillable="true" type="ns2:EpisodeBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="episodesStuntPerformances" nillable="true" type="ns2:EpisodeBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="episodesStandInPerformances" nillable="true" type="ns2:EpisodeBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="moviesPerformances" nillable="true" type="ns3:MovieBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="moviesStuntPerformances" nillable="true" type="ns3:MovieBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="moviesStandInPerformances" nillable="true" type="ns3:MovieBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="characters" nillable="true" type="ns4:CharacterBase"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="PerformerHeader">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="name" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+    </xs:schema>
+    <xs:schema targetNamespace="http://stapi.co/api/v1/soap/organization" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://stapi.co/api/v1/soap/organization" xmlns:ns2="http://stapi.co/api/v1/soap/character" xmlns:ns1="http://stapi.co/api/v1/soap/common">
+      <xs:import namespace="http://stapi.co/api/v1/soap/common"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/character"/>
+      <xs:element name="OrganizationBaseRequest">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:Request">
+              <xs:sequence>
+                <xs:element form="qualified" minOccurs="0" name="name" type="xs:string"/>
+                <xs:element form="qualified" minOccurs="0" name="government" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="intergovernmentalOrganization" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="researchOrganization" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="sportOrganization" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="medicalOrganization" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="militaryOrganization" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="militaryUnit" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="governmentAgency" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="lawEnforcementAgency" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="prisonOrPenalColony" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="mirror" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="alternateReality" type="xs:boolean"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="OrganizationBaseResponse">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:Response">
+              <xs:sequence>
+                <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="organizations" type="tns:OrganizationBase"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="OrganizationFullRequest">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:ApiRequest">
+              <xs:sequence>
+                <xs:element form="qualified" name="uid" type="xs:string"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="OrganizationFullResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element form="qualified" name="organization" type="tns:OrganizationFull"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:complexType name="OrganizationBase">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="name" type="xs:string"/>
+          <xs:element form="qualified" name="government" type="xs:boolean"/>
+          <xs:element form="qualified" name="intergovernmentalOrganization" type="xs:boolean"/>
+          <xs:element form="qualified" name="researchOrganization" type="xs:boolean"/>
+          <xs:element form="qualified" name="sportOrganization" type="xs:boolean"/>
+          <xs:element form="qualified" name="medicalOrganization" type="xs:boolean"/>
+          <xs:element form="qualified" name="militaryOrganization" type="xs:boolean"/>
+          <xs:element form="qualified" name="militaryUnit" type="xs:boolean"/>
+          <xs:element form="qualified" name="governmentAgency" type="xs:boolean"/>
+          <xs:element form="qualified" name="lawEnforcementAgency" type="xs:boolean"/>
+          <xs:element form="qualified" name="prisonOrPenalColony" type="xs:boolean"/>
+          <xs:element form="qualified" name="mirror" type="xs:boolean"/>
+          <xs:element form="qualified" name="alternateReality" type="xs:boolean"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="OrganizationFull">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="name" type="xs:string"/>
+          <xs:element form="qualified" name="government" type="xs:boolean"/>
+          <xs:element form="qualified" name="intergovernmentalOrganization" type="xs:boolean"/>
+          <xs:element form="qualified" name="researchOrganization" type="xs:boolean"/>
+          <xs:element form="qualified" name="sportOrganization" type="xs:boolean"/>
+          <xs:element form="qualified" name="medicalOrganization" type="xs:boolean"/>
+          <xs:element form="qualified" name="militaryOrganization" type="xs:boolean"/>
+          <xs:element form="qualified" name="militaryUnit" type="xs:boolean"/>
+          <xs:element form="qualified" name="governmentAgency" type="xs:boolean"/>
+          <xs:element form="qualified" name="lawEnforcementAgency" type="xs:boolean"/>
+          <xs:element form="qualified" name="prisonOrPenalColony" type="xs:boolean"/>
+          <xs:element form="qualified" name="mirror" type="xs:boolean"/>
+          <xs:element form="qualified" name="alternateReality" type="xs:boolean"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="characters" nillable="true" type="ns2:CharacterBase"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="OrganizationHeader">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="name" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+    </xs:schema>
+    <xs:schema targetNamespace="http://stapi.co/api/v1/soap/occupation" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://stapi.co/api/v1/soap/occupation" xmlns:ns2="http://stapi.co/api/v1/soap/character" xmlns:ns1="http://stapi.co/api/v1/soap/common">
+      <xs:import namespace="http://stapi.co/api/v1/soap/common"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/character"/>
+      <xs:element name="OccupationBaseRequest">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:Request">
+              <xs:sequence>
+                <xs:element form="qualified" minOccurs="0" name="name" type="xs:string"/>
+                <xs:element form="qualified" minOccurs="0" name="legalOccupation" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="medicalOccupation" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="scientificOccupation" type="xs:boolean"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="OccupationBaseResponse">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:Response">
+              <xs:sequence>
+                <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="occupations" type="tns:OccupationBase"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="OccupationFullRequest">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:ApiRequest">
+              <xs:sequence>
+                <xs:element form="qualified" name="uid" type="xs:string"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="OccupationFullResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element form="qualified" name="occupation" type="tns:OccupationFull"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:complexType name="OccupationBase">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="name" type="xs:string"/>
+          <xs:element form="qualified" name="legalOccupation" type="xs:boolean"/>
+          <xs:element form="qualified" name="medicalOccupation" type="xs:boolean"/>
+          <xs:element form="qualified" name="scientificOccupation" type="xs:boolean"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="OccupationFull">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="name" type="xs:string"/>
+          <xs:element form="qualified" name="legalOccupation" type="xs:boolean"/>
+          <xs:element form="qualified" name="medicalOccupation" type="xs:boolean"/>
+          <xs:element form="qualified" name="scientificOccupation" type="xs:boolean"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="characters" nillable="true" type="ns2:CharacterBase"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="OccupationHeader">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="name" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+    </xs:schema>
+    <xs:schema targetNamespace="http://stapi.co/api/v1/soap/movie" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://stapi.co/api/v1/soap/movie" xmlns:ns4="http://stapi.co/api/v1/soap/character" xmlns:ns3="http://stapi.co/api/v1/soap/performer" xmlns:ns2="http://stapi.co/api/v1/soap/staff" xmlns:ns1="http://stapi.co/api/v1/soap/common">
+      <xs:import namespace="http://stapi.co/api/v1/soap/common"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/staff"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/performer"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/character"/>
+      <xs:element name="MovieBaseRequest">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:Request">
+              <xs:sequence>
+                <xs:element form="qualified" minOccurs="0" name="title" type="xs:string"/>
+                <xs:element form="qualified" minOccurs="0" name="stardate" type="ns1:FloatRange"/>
+                <xs:element form="qualified" minOccurs="0" name="year" type="ns1:IntegerRange"/>
+                <xs:element form="qualified" minOccurs="0" name="usReleaseDate" type="ns1:DateRange"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="MovieBaseResponse">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:Response">
+              <xs:sequence>
+                <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="movies" type="tns:MovieBase"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="MovieFullRequest">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:ApiRequest">
+              <xs:sequence>
+                <xs:element form="qualified" name="uid" type="xs:string"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="MovieFullResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element form="qualified" name="movie" type="tns:MovieFull"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:complexType name="MovieBase">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="title" type="xs:string"/>
+          <xs:element form="qualified" name="mainDirector" type="ns2:StaffHeader"/>
+          <xs:element form="qualified" minOccurs="0" name="titleBulgarian" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="titleCatalan" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="titleChineseTraditional" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="titleGerman" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="titleItalian" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="titleJapanese" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="titlePolish" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="titleRussian" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="titleSerbian" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="titleSpanish" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="stardateFrom" type="xs:float"/>
+          <xs:element form="qualified" minOccurs="0" name="stardateTo" type="xs:float"/>
+          <xs:element form="qualified" minOccurs="0" name="yearFrom" type="xs:integer"/>
+          <xs:element form="qualified" minOccurs="0" name="yearTo" type="xs:integer"/>
+          <xs:element form="qualified" minOccurs="0" name="usReleaseDate" type="xs:date"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="MovieFull">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="title" type="xs:string"/>
+          <xs:element form="qualified" name="mainDirector" type="ns2:StaffBase"/>
+          <xs:element form="qualified" minOccurs="0" name="titleBulgarian" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="titleCatalan" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="titleChineseTraditional" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="titleGerman" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="titleItalian" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="titleJapanese" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="titlePolish" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="titleRussian" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="titleSerbian" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="titleSpanish" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="stardateFrom" type="xs:float"/>
+          <xs:element form="qualified" minOccurs="0" name="stardateTo" type="xs:float"/>
+          <xs:element form="qualified" minOccurs="0" name="yearFrom" type="xs:integer"/>
+          <xs:element form="qualified" minOccurs="0" name="yearTo" type="xs:integer"/>
+          <xs:element form="qualified" minOccurs="0" name="usReleaseDate" type="xs:date"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="writers" nillable="true" type="ns2:StaffBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="screenplayAuthors" nillable="true" type="ns2:StaffBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="storyAuthors" nillable="true" type="ns2:StaffBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="directors" nillable="true" type="ns2:StaffBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="producers" nillable="true" type="ns2:StaffBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="staff" nillable="true" type="ns2:StaffBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="performers" nillable="true" type="ns3:PerformerBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="stuntPerformers" nillable="true" type="ns3:PerformerBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="standInPerformers" nillable="true" type="ns3:PerformerBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="characters" nillable="true" type="ns4:CharacterBase"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="MovieHeader">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="title" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+    </xs:schema>
+    <xs:schema targetNamespace="http://stapi.co/api/v1/soap/episode" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://stapi.co/api/v1/soap/episode" xmlns:ns7="http://stapi.co/api/v1/soap/company" xmlns:ns6="http://stapi.co/api/v1/soap/character" xmlns:ns5="http://stapi.co/api/v1/soap/performer" xmlns:ns4="http://stapi.co/api/v1/soap/staff" xmlns:ns3="http://stapi.co/api/v1/soap/season" xmlns:ns2="http://stapi.co/api/v1/soap/series" xmlns:ns1="http://stapi.co/api/v1/soap/common">
+      <xs:import namespace="http://stapi.co/api/v1/soap/common"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/series"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/season"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/staff"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/performer"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/character"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/company"/>
+      <xs:element name="EpisodeBaseRequest">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:Request">
+              <xs:sequence>
+                <xs:element form="qualified" minOccurs="0" name="title" type="xs:string"/>
+                <xs:element form="qualified" minOccurs="0" name="seasonNumber" type="ns1:IntegerRange"/>
+                <xs:element form="qualified" minOccurs="0" name="episodeNumber" type="ns1:IntegerRange"/>
+                <xs:element form="qualified" minOccurs="0" name="productionSerialNumber" type="xs:string"/>
+                <xs:element form="qualified" minOccurs="0" name="featureLength" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="stardate" type="ns1:FloatRange"/>
+                <xs:element form="qualified" minOccurs="0" name="year" type="ns1:IntegerRange"/>
+                <xs:element form="qualified" minOccurs="0" name="usAirDate" type="ns1:DateRange"/>
+                <xs:element form="qualified" minOccurs="0" name="finalScriptDate" type="ns1:DateRange"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="EpisodeBaseResponse">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:Response">
+              <xs:sequence>
+                <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="episodes" type="tns:EpisodeBase"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="EpisodeFullRequest">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:ApiRequest">
+              <xs:sequence>
+                <xs:element form="qualified" name="uid" type="xs:string"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="EpisodeFullResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element form="qualified" name="episode" type="tns:EpisodeFull"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:complexType name="EpisodeBase">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="title" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="titleGerman" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="titleItalian" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="titleJapanese" type="xs:string"/>
+          <xs:element form="qualified" name="series" type="ns2:SeriesHeader"/>
+          <xs:element form="qualified" name="season" type="ns3:SeasonHeader"/>
+          <xs:element form="qualified" name="seasonNumber" type="xs:int"/>
+          <xs:element form="qualified" name="episodeNumber" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="productionSerialNumber" type="xs:string"/>
+          <xs:element form="qualified" name="featureLength" type="xs:boolean"/>
+          <xs:element form="qualified" minOccurs="0" name="stardateFrom" type="xs:float"/>
+          <xs:element form="qualified" minOccurs="0" name="stardateTo" type="xs:float"/>
+          <xs:element form="qualified" minOccurs="0" name="yearFrom" type="xs:integer"/>
+          <xs:element form="qualified" minOccurs="0" name="yearTo" type="xs:integer"/>
+          <xs:element form="qualified" minOccurs="0" name="usAirDate" type="xs:date"/>
+          <xs:element form="qualified" minOccurs="0" name="finalScriptDate" type="xs:date"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="EpisodeFull">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="title" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="titleGerman" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="titleItalian" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="titleJapanese" type="xs:string"/>
+          <xs:element form="qualified" name="series" type="ns2:SeriesBase"/>
+          <xs:element form="qualified" name="season" type="ns3:SeasonBase"/>
+          <xs:element form="qualified" name="seasonNumber" type="xs:int"/>
+          <xs:element form="qualified" name="episodeNumber" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="productionSerialNumber" type="xs:string"/>
+          <xs:element form="qualified" name="featureLength" type="xs:boolean"/>
+          <xs:element form="qualified" minOccurs="0" name="stardateFrom" type="xs:float"/>
+          <xs:element form="qualified" minOccurs="0" name="stardateTo" type="xs:float"/>
+          <xs:element form="qualified" minOccurs="0" name="yearFrom" type="xs:integer"/>
+          <xs:element form="qualified" minOccurs="0" name="yearTo" type="xs:integer"/>
+          <xs:element form="qualified" minOccurs="0" name="usAirDate" type="xs:date"/>
+          <xs:element form="qualified" minOccurs="0" name="finalScriptDate" type="xs:date"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="writers" nillable="true" type="ns4:StaffBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="teleplayAuthors" nillable="true" type="ns4:StaffBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="storyAuthors" nillable="true" type="ns4:StaffBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="directors" nillable="true" type="ns4:StaffBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="performers" nillable="true" type="ns5:PerformerBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="stuntPerformers" nillable="true" type="ns5:PerformerBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="standInPerformers" nillable="true" type="ns5:PerformerBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="characters" nillable="true" type="ns6:CharacterBase"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="EpisodeHeader">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="title" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+    </xs:schema>
+    <xs:schema targetNamespace="http://stapi.co/api/v1/soap/company" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://stapi.co/api/v1/soap/company" xmlns:ns1="http://stapi.co/api/v1/soap/common">
+      <xs:import namespace="http://stapi.co/api/v1/soap/common"/>
+      <xs:element name="CompanyBaseRequest">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:Request">
+              <xs:sequence>
+                <xs:element form="qualified" minOccurs="0" name="name" type="xs:string"/>
+                <xs:element form="qualified" minOccurs="0" name="broadcaster" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="collectibleCompany" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="conglomerate" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="digitalVisualEffectsCompany" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="distributor" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="gameCompany" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="filmEquipmentCompany" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="makeUpEffectsStudio" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="mattePaintingCompany" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="modelAndMiniatureEffectsCompany" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="postProductionCompany" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="productionCompany" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="propCompany" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="recordLabel" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="specialEffectsCompany" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="tvAndFilmProductionCompany" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="videoGameCompany" type="xs:boolean"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="CompanyBaseResponse">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:Response">
+              <xs:sequence>
+                <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="companies" type="tns:CompanyBase"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="CompanyFullRequest">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:ApiRequest">
+              <xs:sequence>
+                <xs:element form="qualified" name="uid" type="xs:string"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="CompanyFullResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element form="qualified" name="company" type="tns:CompanyFull"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:complexType name="CompanyBase">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="name" type="xs:string"/>
+          <xs:element form="qualified" name="broadcaster" type="xs:boolean"/>
+          <xs:element form="qualified" name="collectibleCompany" type="xs:boolean"/>
+          <xs:element form="qualified" name="conglomerate" type="xs:boolean"/>
+          <xs:element form="qualified" name="digitalVisualEffectsCompany" type="xs:boolean"/>
+          <xs:element form="qualified" name="distributor" type="xs:boolean"/>
+          <xs:element form="qualified" name="gameCompany" type="xs:boolean"/>
+          <xs:element form="qualified" name="filmEquipmentCompany" type="xs:boolean"/>
+          <xs:element form="qualified" name="makeUpEffectsStudio" type="xs:boolean"/>
+          <xs:element form="qualified" name="mattePaintingCompany" type="xs:boolean"/>
+          <xs:element form="qualified" name="modelAndMiniatureEffectsCompany" type="xs:boolean"/>
+          <xs:element form="qualified" name="postProductionCompany" type="xs:boolean"/>
+          <xs:element form="qualified" name="productionCompany" type="xs:boolean"/>
+          <xs:element form="qualified" name="propCompany" type="xs:boolean"/>
+          <xs:element form="qualified" name="recordLabel" type="xs:boolean"/>
+          <xs:element form="qualified" name="specialEffectsCompany" type="xs:boolean"/>
+          <xs:element form="qualified" name="tvAndFilmProductionCompany" type="xs:boolean"/>
+          <xs:element form="qualified" name="videoGameCompany" type="xs:boolean"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="CompanyHeader">
+        <xs:sequence>
+          <xs:element form="qualified" name="name" type="xs:string"/>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="CompanyFull">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="name" type="xs:string"/>
+          <xs:element form="qualified" name="broadcaster" type="xs:boolean"/>
+          <xs:element form="qualified" name="collectibleCompany" type="xs:boolean"/>
+          <xs:element form="qualified" name="conglomerate" type="xs:boolean"/>
+          <xs:element form="qualified" name="digitalVisualEffectsCompany" type="xs:boolean"/>
+          <xs:element form="qualified" name="distributor" type="xs:boolean"/>
+          <xs:element form="qualified" name="gameCompany" type="xs:boolean"/>
+          <xs:element form="qualified" name="filmEquipmentCompany" type="xs:boolean"/>
+          <xs:element form="qualified" name="makeUpEffectsStudio" type="xs:boolean"/>
+          <xs:element form="qualified" name="mattePaintingCompany" type="xs:boolean"/>
+          <xs:element form="qualified" name="modelAndMiniatureEffectsCompany" type="xs:boolean"/>
+          <xs:element form="qualified" name="postProductionCompany" type="xs:boolean"/>
+          <xs:element form="qualified" name="productionCompany" type="xs:boolean"/>
+          <xs:element form="qualified" name="propCompany" type="xs:boolean"/>
+          <xs:element form="qualified" name="recordLabel" type="xs:boolean"/>
+          <xs:element form="qualified" name="specialEffectsCompany" type="xs:boolean"/>
+          <xs:element form="qualified" name="tvAndFilmProductionCompany" type="xs:boolean"/>
+          <xs:element form="qualified" name="videoGameCompany" type="xs:boolean"/>
+        </xs:sequence>
+      </xs:complexType>
+    </xs:schema>
+    <xs:schema elementFormDefault="qualified" targetNamespace="http://stapi.co/api/v1/soap/common" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://stapi.co/api/v1/soap/common">
+      <xs:complexType name="Request">
+        <xs:complexContent>
+          <xs:extension base="tns:ApiRequest">
+            <xs:sequence>
+              <xs:element form="unqualified" minOccurs="0" name="page" type="tns:RequestPage"/>
+              <xs:element form="unqualified" minOccurs="0" name="sort" type="tns:RequestSort"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:complexType name="ApiRequest">
+        <xs:sequence>
+          <xs:element form="unqualified" minOccurs="0" name="apiKey" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="IntegerRange">
+        <xs:sequence>
+          <xs:element form="unqualified" minOccurs="0" name="from" type="xs:int"/>
+          <xs:element form="unqualified" minOccurs="0" name="to" type="xs:int"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="FloatRange">
+        <xs:sequence>
+          <xs:element form="unqualified" minOccurs="0" name="from" type="xs:float"/>
+          <xs:element form="unqualified" minOccurs="0" name="to" type="xs:float"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="RequestPage">
+        <xs:sequence>
+          <xs:element form="unqualified" name="pageNumber" type="xs:int"/>
+          <xs:element form="unqualified" name="pageSize" type="xs:int"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="RequestSort">
+        <xs:sequence>
+          <xs:element form="unqualified" maxOccurs="unbounded" minOccurs="0" name="clauses" type="tns:RequestSortClause"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="RequestSortClause">
+        <xs:sequence>
+          <xs:element form="unqualified" name="name" type="xs:string"/>
+          <xs:element form="unqualified" minOccurs="0" name="direction" type="xs:string"/>
+          <xs:element form="unqualified" minOccurs="0" name="clauseOrder" type="xs:int"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="DateRange">
+        <xs:sequence>
+          <xs:element form="unqualified" minOccurs="0" name="from" type="xs:date"/>
+          <xs:element form="unqualified" minOccurs="0" name="to" type="xs:date"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="Response">
+        <xs:sequence>
+          <xs:element form="unqualified" name="page" type="tns:ResponsePage"/>
+          <xs:element form="unqualified" name="sort" type="tns:ResponseSort"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="ResponsePage">
+        <xs:sequence>
+          <xs:element form="unqualified" name="pageNumber" type="xs:int"/>
+          <xs:element form="unqualified" name="pageSize" type="xs:int"/>
+          <xs:element form="unqualified" name="numberOfElements" type="xs:int"/>
+          <xs:element form="unqualified" name="totalElements" type="xs:int"/>
+          <xs:element form="unqualified" name="totalPages" type="xs:int"/>
+          <xs:element form="unqualified" name="firstPage" type="xs:boolean"/>
+          <xs:element form="unqualified" name="lastPage" type="xs:boolean"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="ResponseSort">
+        <xs:sequence>
+          <xs:element form="unqualified" maxOccurs="unbounded" minOccurs="0" name="clauses" type="tns:ResponseSortClause"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="ResponseSortClause">
+        <xs:sequence>
+          <xs:element form="unqualified" name="name" type="xs:string"/>
+          <xs:element form="unqualified" minOccurs="0" name="direction" type="xs:string"/>
+          <xs:element form="unqualified" minOccurs="0" name="clauseOrder" type="xs:int"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="DoubleRange">
+        <xs:sequence>
+          <xs:element form="unqualified" minOccurs="0" name="from" type="xs:double"/>
+          <xs:element form="unqualified" minOccurs="0" name="to" type="xs:double"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:simpleType name="RequestSortDirectionEnum">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="ASC"/>
+          <xs:enumeration value="DESC"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="GenderEnum">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="M"/>
+          <xs:enumeration value="F"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="ResponseSortDirectionEnum">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="ASC"/>
+          <xs:enumeration value="DESC"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="BloodTypeEnum">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="B_NEGATIVE"/>
+          <xs:enumeration value="O_NEGATIVE"/>
+          <xs:enumeration value="T_NEGATIVE"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="MaritalStatusEnum">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="SINGLE"/>
+          <xs:enumeration value="ENGAGED"/>
+          <xs:enumeration value="MARRIED"/>
+          <xs:enumeration value="DIVORCED"/>
+          <xs:enumeration value="REMARRIED"/>
+          <xs:enumeration value="SEPARATED"/>
+          <xs:enumeration value="WIDOWED"/>
+          <xs:enumeration value="CAPTAINS_WOMAN"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:schema>
+    <xs:schema targetNamespace="http://stapi.co/api/v1/soap/comics" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:complexType name="ComicsBase">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="title" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="publishedYear" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="publishedMonth" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="publishedDay" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="coverYear" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="coverMonth" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="coverDay" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="numberOfPages" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="stardateFrom" type="xs:float"/>
+          <xs:element form="qualified" minOccurs="0" name="stardateTo" type="xs:float"/>
+          <xs:element form="qualified" minOccurs="0" name="yearFrom" type="xs:integer"/>
+          <xs:element form="qualified" minOccurs="0" name="yearTo" type="xs:integer"/>
+          <xs:element form="qualified" name="photonovel" type="xs:boolean"/>
+          <xs:element form="qualified" name="adaptation" type="xs:boolean"/>
+        </xs:sequence>
+      </xs:complexType>
+    </xs:schema>
+    <xs:schema targetNamespace="http://stapi.co/api/v1/soap/comicSeries" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://stapi.co/api/v1/soap/comicSeries" xmlns:ns3="http://stapi.co/api/v1/soap/comics" xmlns:ns2="http://stapi.co/api/v1/soap/company" xmlns:ns1="http://stapi.co/api/v1/soap/common">
+      <xs:import namespace="http://stapi.co/api/v1/soap/common"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/company"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/comics"/>
+      <xs:element name="ComicSeriesBaseRequest">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:Request">
+              <xs:sequence>
+                <xs:element form="qualified" minOccurs="0" name="title" type="xs:string"/>
+                <xs:element form="qualified" minOccurs="0" name="publishedYear" type="ns1:IntegerRange"/>
+                <xs:element form="qualified" minOccurs="0" name="numberOfIssues" type="ns1:IntegerRange"/>
+                <xs:element form="qualified" minOccurs="0" name="stardate" type="ns1:FloatRange"/>
+                <xs:element form="qualified" minOccurs="0" name="year" type="ns1:IntegerRange"/>
+                <xs:element form="qualified" minOccurs="0" name="miniseries" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="photonovelSeries" type="xs:boolean"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ComicSeriesBaseResponse">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:Response">
+              <xs:sequence>
+                <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="comicSeries" type="tns:ComicSeriesBase"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ComicSeriesFullRequest">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:ApiRequest">
+              <xs:sequence>
+                <xs:element form="qualified" name="uid" type="xs:string"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ComicSeriesFullResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element form="qualified" name="comicSeries" type="tns:ComicSeriesFull"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:complexType name="ComicSeriesBase">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="title" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="publishedYearFrom" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="publishedMonthFrom" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="publishedDayFrom" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="publishedYearTo" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="publishedMonthTo" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="publishedDayTo" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="numberOfIssues" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="stardateFrom" type="xs:float"/>
+          <xs:element form="qualified" minOccurs="0" name="stardateTo" type="xs:float"/>
+          <xs:element form="qualified" minOccurs="0" name="yearFrom" type="xs:integer"/>
+          <xs:element form="qualified" minOccurs="0" name="yearTo" type="xs:integer"/>
+          <xs:element form="qualified" name="miniseries" type="xs:boolean"/>
+          <xs:element form="qualified" name="photonovelSeries" type="xs:boolean"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="ComicSeriesFull">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="title" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="publishedYearFrom" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="publishedMonthFrom" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="publishedDayFrom" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="publishedYearTo" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="publishedMonthTo" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="publishedDayTo" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="numberOfIssues" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="stardateFrom" type="xs:float"/>
+          <xs:element form="qualified" minOccurs="0" name="stardateTo" type="xs:float"/>
+          <xs:element form="qualified" minOccurs="0" name="yearFrom" type="xs:integer"/>
+          <xs:element form="qualified" minOccurs="0" name="yearTo" type="xs:integer"/>
+          <xs:element form="qualified" name="miniseries" type="xs:boolean"/>
+          <xs:element form="qualified" name="photonovelSeries" type="xs:boolean"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="parentSeries" nillable="true" type="tns:ComicSeriesBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="childSeries" nillable="true" type="tns:ComicSeriesBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="publishers" nillable="true" type="ns2:CompanyBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="comics" nillable="true" type="ns3:ComicsBase"/>
+        </xs:sequence>
+      </xs:complexType>
+    </xs:schema>
+    <xs:schema targetNamespace="http://stapi.co/api/v1/soap/character" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://stapi.co/api/v1/soap/character" xmlns:ns9="http://stapi.co/api/v1/soap/season" xmlns:ns8="http://stapi.co/api/v1/soap/series" xmlns:ns7="http://stapi.co/api/v1/soap/organization" xmlns:ns6="http://stapi.co/api/v1/soap/occupation" xmlns:ns5="http://stapi.co/api/v1/soap/title" xmlns:ns4="http://stapi.co/api/v1/soap/movie" xmlns:ns3="http://stapi.co/api/v1/soap/episode" xmlns:ns2="http://stapi.co/api/v1/soap/performer" xmlns:ns10="http://stapi.co/api/v1/soap/staff" xmlns:ns1="http://stapi.co/api/v1/soap/common">
+      <xs:import namespace="http://stapi.co/api/v1/soap/common"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/performer"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/episode"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/movie"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/title"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/occupation"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/organization"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/series"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/season"/>
+      <xs:import namespace="http://stapi.co/api/v1/soap/staff"/>
+      <xs:element name="CharacterBaseRequest">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:Request">
+              <xs:sequence>
+                <xs:element form="qualified" minOccurs="0" name="name" type="xs:string"/>
+                <xs:element form="qualified" minOccurs="0" name="gender" type="xs:string"/>
+                <xs:element form="qualified" minOccurs="0" name="deceased" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="hologram" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="fictionalCharacter" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="mirror" type="xs:boolean"/>
+                <xs:element form="qualified" minOccurs="0" name="alternateReality" type="xs:boolean"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="CharacterBaseResponse">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:Response">
+              <xs:sequence>
+                <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="characters" type="tns:CharacterBase"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="CharacterFullRequest">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="ns1:ApiRequest">
+              <xs:sequence>
+                <xs:element form="qualified" name="uid" type="xs:string"/>
+              </xs:sequence>
+            </xs:extension>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="CharacterFullResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element form="qualified" name="character" type="tns:CharacterFull"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:complexType name="CharacterBase">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="name" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="gender" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="yearOfBirth" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="monthOfBirth" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="dayOfBirth" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="placeOfBirth" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="yearOfDeath" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="monthOfDeath" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="dayOfDeath" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="placeOfDeath" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="height" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="weight" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="deceased" type="xs:boolean"/>
+          <xs:element form="qualified" minOccurs="0" name="bloodType" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="maritalStatus" type="xs:string"/>
+          <xs:element form="qualified" name="serialNumber" type="xs:string"/>
+          <xs:element form="qualified" name="hologramActivationDate" type="xs:string"/>
+          <xs:element form="qualified" name="hologramStatus" type="xs:string"/>
+          <xs:element form="qualified" name="hologramDateStatus" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="hologram" type="xs:boolean"/>
+          <xs:element form="qualified" minOccurs="0" name="fictionalCharacter" type="xs:boolean"/>
+          <xs:element form="qualified" minOccurs="0" name="mirror" type="xs:boolean"/>
+          <xs:element form="qualified" minOccurs="0" name="alternateReality" type="xs:boolean"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="CharacterFull">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="name" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="gender" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="yearOfBirth" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="monthOfBirth" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="dayOfBirth" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="placeOfBirth" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="yearOfDeath" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="monthOfDeath" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="dayOfDeath" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="placeOfDeath" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="height" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="weight" type="xs:int"/>
+          <xs:element form="qualified" minOccurs="0" name="deceased" type="xs:boolean"/>
+          <xs:element form="qualified" minOccurs="0" name="bloodType" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="maritalStatus" type="xs:string"/>
+          <xs:element form="qualified" name="serialNumber" type="xs:string"/>
+          <xs:element form="qualified" name="hologramActivationDate" type="xs:string"/>
+          <xs:element form="qualified" name="hologramStatus" type="xs:string"/>
+          <xs:element form="qualified" name="hologramDateStatus" type="xs:string"/>
+          <xs:element form="qualified" minOccurs="0" name="hologram" type="xs:boolean"/>
+          <xs:element form="qualified" minOccurs="0" name="fictionalCharacter" type="xs:boolean"/>
+          <xs:element form="qualified" minOccurs="0" name="mirror" type="xs:boolean"/>
+          <xs:element form="qualified" minOccurs="0" name="alternateReality" type="xs:boolean"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="performers" nillable="true" type="ns2:PerformerBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="episodes" nillable="true" type="ns3:EpisodeBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="movies" nillable="true" type="ns4:MovieBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="characterSpecies" nillable="true" type="tns:CharacterSpecies"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="characterRelations" nillable="true" type="tns:CharacterRelation"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="titles" nillable="true" type="ns5:TitleBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="occupations" nillable="true" type="ns6:OccupationBase"/>
+          <xs:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="organizations" nillable="true" type="ns7:OrganizationBase"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="CharacterSpecies">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="name" type="xs:string"/>
+          <xs:element form="qualified" name="numerator" type="xs:int"/>
+          <xs:element form="qualified" name="denominator" type="xs:int"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="CharacterRelation">
+        <xs:sequence>
+          <xs:element form="qualified" name="type" type="xs:string"/>
+          <xs:element form="qualified" name="source" type="tns:CharacterHeader"/>
+          <xs:element form="qualified" name="target" type="tns:CharacterHeader"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="CharacterHeader">
+        <xs:sequence>
+          <xs:element form="qualified" name="uid" type="xs:string"/>
+          <xs:element form="qualified" name="name" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+    </xs:schema>
+  </wsdl:types>
+  <wsdl:message name="getComicSeriesBaseResponse">
+    <wsdl:part element="ns1:ComicSeriesBaseResponse" name="response"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getComicSeriesFull">
+    <wsdl:part element="ns1:ComicSeriesFullRequest" name="request"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getComicSeriesFullResponse">
+    <wsdl:part element="ns1:ComicSeriesFullResponse" name="response"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getComicSeriesBase">
+    <wsdl:part element="ns1:ComicSeriesBaseRequest" name="request"></wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="ComicSeriesPortType">
+    <wsdl:operation name="getComicSeriesBase">
+      <wsdl:input message="ns1:getComicSeriesBase" name="getComicSeriesBase"></wsdl:input>
+      <wsdl:output message="ns1:getComicSeriesBaseResponse" name="getComicSeriesBaseResponse"></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getComicSeriesFull">
+      <wsdl:input message="ns1:getComicSeriesFull" name="getComicSeriesFull"></wsdl:input>
+      <wsdl:output message="ns1:getComicSeriesFullResponse" name="getComicSeriesFullResponse"></wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>]]></con:content><con:type>http://schemas.xmlsoap.org/wsdl/</con:type></con:part></con:definitionCache><con:endpoints><con:endpoint>http://localhost:8686/api/v1/soap/comicSeries</con:endpoint></con:endpoints><con:operation id="5c619bb4-9beb-43b1-9c2e-1e3fa204a643" isOneWay="false" action="" name="getComicSeriesBase" bindingOperationName="getComicSeriesBase" type="Request-Response" outputName="getComicSeriesBaseResponse" inputName="getComicSeriesBase" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="7cc26f55-697e-41fa-b9b5-b67bed7f7fa7" name="Request - Base"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8686/api/v1/soap/comicSeries</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:com="http://stapi.co/api/v1/soap/comicSeries">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <com:ComicSeriesBaseRequest>\r
+         <!--Optional:-->\r
+         <apiKey>?</apiKey>\r
+         <!--Optional:-->\r
+         <page>\r
+            <pageNumber>?</pageNumber>\r
+            <pageSize>?</pageSize>\r
+         </page>\r
+         <!--Optional:-->\r
+         <sort>\r
+            <!--Zero or more repetitions:-->\r
+            <clauses>\r
+               <name>?</name>\r
+               <!--Optional:-->\r
+               <direction>?</direction>\r
+               <!--Optional:-->\r
+               <clauseOrder>?</clauseOrder>\r
+            </clauses>\r
+         </sort>\r
+         <!--Optional:-->\r
+         <com:title>?</com:title>\r
+         <!--Optional:-->\r
+         <com:publishedYear>\r
+            <!--Optional:-->\r
+            <from>?</from>\r
+            <!--Optional:-->\r
+            <to>?</to>\r
+         </com:publishedYear>\r
+         <!--Optional:-->\r
+         <com:numberOfIssues>\r
+            <!--Optional:-->\r
+            <from>?</from>\r
+            <!--Optional:-->\r
+            <to>?</to>\r
+         </com:numberOfIssues>\r
+         <!--Optional:-->\r
+         <com:stardate>\r
+            <!--Optional:-->\r
+            <from>?</from>\r
+            <!--Optional:-->\r
+            <to>?</to>\r
+         </com:stardate>\r
+         <!--Optional:-->\r
+         <com:year>\r
+            <!--Optional:-->\r
+            <from>?</from>\r
+            <!--Optional:-->\r
+            <to>?</to>\r
+         </com:year>\r
+         <!--Optional:-->\r
+         <com:miniseries>?</com:miniseries>\r
+         <!--Optional:-->\r
+         <com:photonovelSeries>?</com:photonovelSeries>\r
+      </com:ComicSeriesBaseRequest>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://endpoint.comic_series.server.stapi.cezarykluczynski.com/ComicSeriesPortType/getComicSeriesBase"/><con:wsrmConfig version="1.2"/></con:call><con:call id="8675b049-25d9-4d0e-a8fa-864e6022faa8" name="Request 1 - Pesquisar total elementos de séries publicadas entre os anos &quot;2000&quot; e &quot;2015&quot;"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8686/api/v1/soap/comicSeries</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:com="http://stapi.co/api/v1/soap/comicSeries">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <com:ComicSeriesBaseRequest>\r
+         <com:publishedYear>\r
+            <from>2000</from>\r
+            <to>2015</to>\r
+         </com:publishedYear>\r
+      </com:ComicSeriesBaseRequest>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://endpoint.comic_series.server.stapi.cezarykluczynski.com/ComicSeriesPortType/getComicSeriesBase"/><con:wsrmConfig version="1.2"/></con:call><con:call id="d7ad237a-2453-4c90-8ae3-2963ab255fca" name="Request 2 - Pesquisar ano publicação de série com título &quot;Star Trek: Deep Space Nine - The Maquis: Soldier of Peace&quot;"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8686/api/v1/soap/comicSeries</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:com="http://stapi.co/api/v1/soap/comicSeries">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <com:ComicSeriesBaseRequest>\r
+         <com:title>Star Trek: Deep Space Nine - The Maquis: Soldier of Peace</com:title>\r
+      </com:ComicSeriesBaseRequest>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://endpoint.comic_series.server.stapi.cezarykluczynski.com/ComicSeriesPortType/getComicSeriesBase"/><con:wsrmConfig version="1.2"/></con:call><con:call id="4ef9d6d0-3a13-42d0-80f5-f69d60eb876b" name="Request 3 - Pesquisar número elementos e total páginas de séries com título &quot;Star Trek&quot;"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8686/api/v1/soap/comicSeries</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:com="http://stapi.co/api/v1/soap/comicSeries">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <com:ComicSeriesBaseRequest>\r
+         <com:title>Star Trek</com:title>\r
+      </com:ComicSeriesBaseRequest>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://endpoint.comic_series.server.stapi.cezarykluczynski.com/ComicSeriesPortType/getComicSeriesBase"/><con:wsrmConfig version="1.2"/></con:call></con:operation><con:operation id="c13df0e1-8644-410c-8458-614d6b8b635a" isOneWay="false" action="" name="getComicSeriesFull" bindingOperationName="getComicSeriesFull" type="Request-Response" outputName="getComicSeriesFullResponse" inputName="getComicSeriesFull" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="9ced8c99-6449-437d-ac50-81294f957754" name="Request - Base"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8686/api/v1/soap/comicSeries</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:com="http://stapi.co/api/v1/soap/comicSeries">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <com:ComicSeriesFullRequest>\r
+         <!--Optional:-->\r
+         <apiKey>?</apiKey>\r
+         <com:uid>?</com:uid>\r
+      </com:ComicSeriesFullRequest>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://endpoint.comic_series.server.stapi.cezarykluczynski.com/ComicSeriesPortType/getComicSeriesFull"/><con:wsrmConfig version="1.2"/></con:call></con:operation></con:interface><con:properties/><con:wssContainer/><con:oAuth2ProfileContainer/><con:oAuth1ProfileContainer/></con:soapui-project>
